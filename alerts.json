@@ -1,0 +1,65 @@
+[
+  {
+    "file": "01_legit_newsletter.eml",
+    "subject": "Scheduled maintenance this weekend",
+    "sender": "\"St. John's IT\" <it-notices@stjohns.example>",
+    "score": 0,
+    "verdict": "CLEAN",
+    "indicators": []
+  },
+  {
+    "file": "02_legit_receipt.eml",
+    "subject": "Your order #48213 has shipped",
+    "sender": "Shop Receipts <receipts@shop.example>",
+    "score": 0,
+    "verdict": "CLEAN",
+    "indicators": []
+  },
+  {
+    "file": "03_phish_bank.eml",
+    "subject": "URGENT: Your account has been suspended - verify within 24 hours",
+    "sender": "Chase Security <alerts@chase-secure-verify.test>",
+    "score": 135,
+    "verdict": "PHISHING",
+    "indicators": [
+      "+10 SPF fail",
+      "+10 DKIM none",
+      "+15 DMARC fail",
+      "+15 Reply-To domain freemail.test differs from From chase-secure-verify.test",
+      "+5 Return-Path domain bulk-sender.test differs from From",
+      "+20 impersonates brand 'chase' from unrelated domain chase-secure-verify.test",
+      "+20 link points to raw IP 192.0.2.44",
+      "+20 link text shows www.chase.com but goes to 192.0.2.44",
+      "+5 unencrypted http link",
+      "+15 urgency language: urgent, immediately, suspended, verify, within 24 hours"
+    ]
+  },
+  {
+    "file": "04_phish_ceo.eml",
+    "subject": "Quick favor - gift cards needed today",
+    "sender": "\"Rakesh Rajbali (CEO)\" <rakesh.ceo.office@freemail.test>",
+    "score": 50,
+    "verdict": "PHISHING",
+    "indicators": [
+      "+20 executive title on a free-mail address",
+      "+10 urgency language: urgent, asap",
+      "+20 BEC pretext: gift card, confidential, are you at your desk, codes"
+    ]
+  },
+  {
+    "file": "05_phish_microsoft.eml",
+    "subject": "Password expires today - action required",
+    "sender": "Microsoft 365 <no-reply@micros0ft-support.test>",
+    "score": 100,
+    "verdict": "PHISHING",
+    "indicators": [
+      "+10 SPF softfail",
+      "+10 DKIM fail",
+      "+15 DMARC fail",
+      "+20 impersonates brand 'microsoft' from unrelated domain micros0ft-support.test (character substitution)",
+      "+10 URL shortener hides destination (bit.ly.test)",
+      "+10 urgency language: expire, action required",
+      "+25 double-extension executable attachment"
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+== Phishing Triage: 5 emails
+
+[CLEAN     ] score   0  01_legit_newsletter.eml  (Scheduled maintenance this weekend)
+[CLEAN     ] score   0  02_legit_receipt.eml  (Your order #48213 has shipped)
+[PHISHING  ] score 135  03_phish_bank.eml  (URGENT: Your account has been suspended - verify within 24 hours)
+      +10 SPF fail
+      +10 DKIM none
+      +15 DMARC fail
+      +15 Reply-To domain freemail.test differs from From chase-secure-verify.test
+      +5 Return-Path domain bulk-sender.test differs from From
+      +20 impersonates brand 'chase' from unrelated domain chase-secure-verify.test
+      +20 link points to raw IP 192.0.2.44
+      +20 link text shows www.chase.com but goes to 192.0.2.44
+      +5 unencrypted http link
+      +15 urgency language: urgent, immediately, suspended, verify, within 24 hours
+[PHISHING  ] score  50  04_phish_ceo.eml  (Quick favor - gift cards needed today)
+      +20 executive title on a free-mail address
+      +10 urgency language: urgent, asap
+      +20 BEC pretext: gift card, confidential, are you at your desk, codes
+[PHISHING  ] score 100  05_phish_microsoft.eml  (Password expires today - action required)
+      +10 SPF softfail
+      +10 DKIM fail
+      +15 DMARC fail
+      +20 impersonates brand 'microsoft' from unrelated domain micros0ft-support.test (character substitution)
+      +10 URL shortener hides destination (bit.ly.test)
+      +10 urgency language: expire, action required
+      +25 double-extension executable attachment
